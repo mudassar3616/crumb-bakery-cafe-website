@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crumb Bakery Cafe — Fresh Breads, Cakes & Coffee</title>
+<meta name="description" content="Crumb Bakery Cafe — a sample/practice bakery cafe website with a menu, working cart and checkout.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#">Crumb <span>Bakery Cafe</span></a>
+    <nav class="main-nav">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+    <button class="cart-btn" id="cartToggle" type="button">Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Sample project — practice website</p>
+    <h1>Baked fresh every morning.</h1>
+    <p class="hero-text">Warm breads, soft cakes, flaky pastries and good coffee — made daily in small batches.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#menu">Browse the Menu</a>
+      <a class="btn btn-outline" href="#visit">Opening Hours</a>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="section">
+  <div class="container">
+    <h2>Our Menu</h2>
+    <p class="section-sub">Prices in PKR. Filter by category, then add items to your cart.</p>
+    <div class="filter-bar" role="group" aria-label="Filter menu by category">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="breads">Breads</button>
+      <button class="filter-btn" data-filter="cakes">Cakes</button>
+      <button class="filter-btn" data-filter="pastries">Pastries</button>
+      <button class="filter-btn" data-filter="drinks">Drinks</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+<section id="about" class="section section-alt">
+  <div class="container narrow">
+    <h2>About Crumb Bakery Cafe</h2>
+    <p>Crumb is a small neighbourhood bakery cafe. We bake in small batches every morning, use simple ingredients, and serve everything fresh — bread still warm from the oven, cakes baked the same day, and coffee brewed to order.</p>
+    <p><strong>Please note:</strong> this is a fictional bakery made for practice. All items, prices and details on this page are sample data.</p>
+    <div class="feature-row">
+      <div class="feature"><strong>Fresh daily</strong><span>Baked every morning</span></div>
+      <div class="feature"><strong>Small batches</strong><span>Quality over quantity</span></div>
+      <div class="feature"><strong>Takeaway &amp; dine-in</strong><span>Order online or visit us</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="section">
+  <div class="container narrow">
+    <h2>Visit Us</h2>
+    <p class="section-sub">Sample details for this practice project — not a real address.</p>
+    <div class="visit-card">
+      <p><strong>Opening hours (sample):</strong> Mon–Sun, 8:00 AM – 10:00 PM</p>
+      <p><strong>Location (sample):</strong> Main Boulevard, Gulberg, Lahore</p>
+      <p><strong>Delivery (sample):</strong> Within 5 km, Rs 150 delivery fee — free above Rs 2,000</p>
+    </div>
+  </div>
+</section>
+
+<!-- Cart drawer -->
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h2>Your Cart</h2>
+    <button class="cart-close" id="cartClose" type="button" aria-label="Close cart">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row"><span>Subtotal</span><strong id="cartSubtotal">Rs 0</strong></div>
+    <div class="cart-total-row"><span>Delivery</span><strong id="cartDelivery">Rs 0</strong></div>
+    <div class="cart-total-row grand"><span>Total</span><strong id="cartTotal">Rs 0</strong></div>
+    <p class="cart-note">Free delivery on orders above Rs 2,000. Delivery fee Rs 150 otherwise.</p>
+    <form id="checkoutForm" novalidate>
+      <div class="form-group">
+        <label for="custName">Your Name</label>
+        <input type="text" id="custName" placeholder="e.g. Ayesha Khan" autocomplete="name">
+        <small class="error" id="custNameError"></small>
+      </div>
+      <div class="form-group">
+        <label for="custPhone">Phone Number</label>
+        <input type="tel" id="custPhone" placeholder="e.g. 0300 1234567" autocomplete="tel">
+        <small class="error" id="custPhoneError"></small>
+      </div>
+      <div class="form-group">
+        <label for="custAddress">Delivery Address</label>
+        <textarea id="custAddress" rows="2" placeholder="House, street, area"></textarea>
+        <small class="error" id="custAddressError"></small>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+    </form>
+    <p class="order-success" id="orderSuccess" role="status"></p>
+  </div>
+</aside>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Crumb Bakery Cafe</strong> — Sample data — practice project. This is a fictional bakery cafe made for learning and portfolio practice.</p>
+    <p class="footer-note">No real business, phone number or reviews are used on this site.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
